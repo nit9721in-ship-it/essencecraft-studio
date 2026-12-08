@@ -3,146 +3,712 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EssenceCraft — Wear The Essence</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>EssenceCraft — Upcoming Luxury Fragrance Studio</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #121216;
+      --bg-elevated: #18181f;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.18);
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --text-main: #f5f3ef;
+      --text-muted: #a1a1aa;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 55%, rgba(120, 35, 55, 0.16), transparent 40%),
+        radial-gradient(circle at 15% 75%, rgba(24, 88, 72, 0.14), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 9, 11, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      opacity: 0.82;
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    section {
+      padding: 84px 6%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+
+    /* Hero + Interactive Bottle */
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+      padding-top: 48px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158, #b88b22);
+      color: #09090b;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--gold-glow);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Bottle Stage */
+    .stage-box {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(212,175,55,0.05));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .click-hint {
+      position: absolute;
+      top: 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Tagline emerging from spray */
+    .spray-tagline {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      max-width: 340px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(14, 14, 18, 0.88);
+      border: 1px solid var(--gold);
+      color: #fff3c4;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 30px var(--gold-glow);
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: 10px;
+      pointer-events: none;
+    }
+
+    .spray-tagline.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .spray-tagline small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    /* Bottle SVG Animation */
+    .bottle-wrapper {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      animation: gentleSway 3.4s ease-in-out infinite;
+      margin-top: 8px;
+    }
+
+    .bottle-wrapper:hover .bottle-svg {
+      filter: drop-shadow(0 14px 28px rgba(212, 175, 55, 0.38));
+    }
+
+    @keyframes gentleSway {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2.5deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2.5deg);
+      }
+    }
+
+    .bottle-wrapper.spraying {
+      animation: bottleTilt 0.55s ease;
+    }
+
+    @keyframes bottleTilt {
+      0% { transform: rotate(0deg) scale(1); }
+      35% { transform: rotate(-11deg) scale(1.03); }
+      75% { transform: rotate(-6deg) scale(1.01); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .bottle-cap {
+      transform-origin: 100px 66px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bottle-wrapper.open .bottle-cap {
+      transform: translate(24px, -28px) rotate(36deg);
+    }
+
+    /* Mist particles */
+    .mist-container {
+      position: absolute;
+      top: 98px;
+      left: 50%;
+      width: 220px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .mist-puff {
+      position: absolute;
+      left: 10px;
+      top: 25px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 220, 0.95), rgba(212, 175, 55, 0.25) 60%, transparent 75%);
+      opacity: 0;
+    }
+
+    .mist-puff.burst {
+      animation: mistFly 1.15s ease-out forwards;
+    }
+
+    @keyframes mistFly {
+      0% {
+        opacity: 0.95;
+        transform: translate(0, 0) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 130px), var(--dy, -45px)) scale(var(--sc, 2.8));
+      }
+    }
+
+    /* Artistic Posters Section (No external images needed) */
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .poster-card {
+      border-radius: 22px;
+      padding: 32px 26px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .poster-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .poster-1 {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.28), transparent 55%),
+        linear-gradient(155deg, #171510, #0c0c0f);
+    }
+
+    .poster-2 {
+      background:
+        radial-gradient(circle at 15% 85%, rgba(26, 118, 92, 0.34), transparent 55%),
+        linear-gradient(155deg, #0f1916, #0b0d0e);
+    }
+
+    .poster-3 {
+      background:
+        radial-gradient(circle at 80% 80%, rgba(158, 36, 62, 0.32), transparent 55%),
+        linear-gradient(155deg, #1b0f14, #0c0b0d);
+    }
+
+    .poster-num {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+    }
+
+    .poster-quote {
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 18px 0;
+    }
+
+    .poster-foot {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 12px;
+    }
+
+    /* Philosophy Lines */
+    .lines-box {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .line-item h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .line-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Single Perfume Pricing Card */
+    .single-product-wrap {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(145deg, #151419, #0d0d10);
+      border: 1px solid var(--gold);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    .notes-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0 26px;
+    }
+
+    .note-pill {
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .order-msg {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #f6dc8b;
+      min-height: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 6%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar">
-    <a href="index.html" class="logo">EssenceCraft</a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="products.html">Collection</a></li>
-      <li><a href="about.html">Studio</a></li>
-    </ul>
+
+  <header>
+    <a href="#page-1" class="brand-logo">EssenceCraft</a>
+    <span class="brand-tag">Upcoming Brand • Concept Preview</span>
+    <nav>
+      <a href="#page-1">01. Bottle &amp; Vision</a>
+      <a href="#page-2">02. Posters &amp; Lines</a>
+      <a href="#page-3">03. Signature Edition</a>
+    </nav>
   </header>
 
-  <section class="hero">
+  <!-- PAGE 1 -->
+  <section id="page-1" class="hero">
     <div>
-      <span class="eyebrow">Wear The Essence • Extrait de Parfum</span>
-      <h1>Quiet luxury, <em>unforgettable</em> trail.</h1>
-      <p>Three refined compositions built around warm amber, crisp botanicals, and deep smoky woods.</p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-gold">View Collection</a>
-        <button id="pulse-btn" type="button" class="btn btn-ghost">Highlight Flacon</button>
+      <span class="page-badge">Page 01 • Future House of Scent</span>
+      <h1>Crafted for the Brand <span>EssenceCraft</span> Will Become.</h1>
+      <p class="hero-sub">
+        A personal vision and upcoming luxury fragrance concept—built as the foundation for a future scent house where quiet gold, deep night air, and memory meet in glass.
+      </p>
+      <div class="cta-row">
+        <button class="btn-gold" type="button" onclick="triggerSpray()">Spray Bottle &amp; Reveal Tagline</button>
+        <a class="btn-outline" href="#page-2">Explore Posters &amp; Lines</a>
       </div>
     </div>
 
-    <div id="hero-frame" class="hero-frame">
-      <div class="hero-img-wrap">
-        <img id="hero-img" src="solar-gold.png" alt="Solar Gold — Bergamot, Saffron, Amber" />
+    <div class="stage-box">
+      <div class="click-hint">Click the bottle to open, spray &amp; reveal tagline</div>
+
+      <div id="sprayTagline" class="spray-tagline" aria-live="polite">
+        <small>EssenceCraft Tagline</small>
+        “One mist—and the room remembers your presence.”
       </div>
-      <div class="hero-meta">
-        <span id="hero-label">Solar Gold • Bergamot, Saffron, Amber</span>
-        <span>₹3,600</span>
-      </div>
-    </div>
-  </section>
 
-  <div class="strip">
-    Solar Gold &nbsp;•&nbsp; Acid Moss &nbsp;•&nbsp; Rouge Oud
-  </div>
+      <div id="mistBox" class="mist-container"></div>
 
-  <section class="section">
-    <div class="section-header">
-      <span class="eyebrow">Notes &amp; Character</span>
-      <h2 class="section-title">The Signature Trio</h2>
-      <p class="section-sub">Select a fragrance to inspect its core accords and studio bottle.</p>
-    </div>
+      <div id="bottleBtn" class="bottle-wrapper" role="button" tabindex="0" aria-label="Click perfume bottle to spray and reveal tagline" onclick="triggerSpray()" onkeydown="if(event.key==='Enter'||event.key===' ')triggerSpray()">
+        <svg class="bottle-svg" width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glassBody" x1="45" y1="90" x2="155" y2="260" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2c2920" />
+              <stop offset="50%" stop-color="#141318" />
+              <stop offset="100%" stop-color="#09090c" />
+            </linearGradient>
+            <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3d576" />
+              <stop offset="50%" stop-color="#c99b2c" />
+              <stop offset="100%" stop-color="#8a6412" />
+            </linearGradient>
+          </defs>
 
-    <div class="mood-tabs">
-      <button
-        class="mood-btn active"
-        data-title="Solar Gold"
-        data-notes="Bergamot • Saffron • Amber"
-        data-desc="Warm golden amber balanced with bright bergamot peel and rich saffron threads."
-        data-img="solar-gold.png"
-      >01 Solar Gold</button>
+          <!-- Shadow -->
+          <ellipse cx="100" cy="268" rx="56" ry="7" fill="rgba(212,175,55,0.22)" />
 
-      <button
-        class="mood-btn"
-        data-title="Acid Moss"
-        data-notes="Sandalwood • Lime • Vetiver"
-        data-desc="Crisp cut lime and earthy vetiver softened by smooth, creamy sandalwood."
-        data-img="acid-moss.png"
-      >02 Acid Moss</button>
+          <!-- Cap (opens on click) -->
+          <g class="bottle-cap">
+            <rect x="80" y="28" width="40" height="36" rx="6" fill="url(#goldMetal)" />
+            <rect x="84" y="32" width="32" height="5" rx="2" fill="rgba(255,255,255,0.45)" />
+          </g>
 
-      <button
-        class="mood-btn"
-        data-title="Rouge Oud"
-        data-notes="Jasmine • Dark Oud • Musk"
-        data-desc="Luminous white jasmine layered over dark oud and clean, lingering musk."
-        data-img="rouge-oud.png"
-      >03 Rouge Oud</button>
-    </div>
+          <!-- Nozzle / Neck -->
+          <rect x="88" y="64" width="24" height="14" rx="3" fill="#b8923a" />
+          <rect x="74" y="78" width="52" height="16" rx="4" fill="url(#goldMetal)" />
 
-    <div class="spotlight-box">
-      <div>
-        <h3 id="spot-title" class="spotlight-heading">Solar Gold</h3>
-        <p id="spot-notes" class="spotlight-notes">Bergamot • Saffron • Amber</p>
-        <p id="spot-desc" class="spotlight-desc">Warm golden amber balanced with bright bergamot peel and rich saffron threads.</p>
-        <a href="products.html" class="btn btn-ghost">Explore Details</a>
-      </div>
-      <div class="spotlight-photo">
-        <img id="spot-img" src="solar-gold.png" alt="Solar Gold Perfume" />
+          <!-- Perfume Bottle Body -->
+          <rect x="44" y="94" width="112" height="164" rx="22" fill="url(#glassBody)" stroke="url(#goldMetal)" stroke-width="2.2" />
+
+          <!-- Inner Gold Glow -->
+          <rect x="54" y="106" width="92" height="140" rx="16" fill="rgba(212,175,55,0.07)" />
+
+          <!-- Label Plate -->
+          <rect x="58" y="136" width="84" height="74" rx="8" fill="#101014" stroke="#d4af37" stroke-opacity="0.65" />
+          <text x="100" y="166" text-anchor="middle" fill="#e5c158" font-size="11" font-weight="700" letter-spacing="2.2">ESSENCE</text>
+          <text x="100" y="182" text-anchor="middle" fill="#e5c158" font-size="11" font-weight="700" letter-spacing="2.2">CRAFT</text>
+          <line x1="74" y1="191" x2="126" y2="191" stroke="#d4af37" stroke-opacity="0.45" />
+          <text x="100" y="203" text-anchor="middle" fill="#a1a1aa" font-size="7.5" letter-spacing="1.6">FUTURE EDITION</text>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-header">
-      <span class="eyebrow">Curated Editions</span>
-      <h2 class="section-title">Three Flacons</h2>
+  <!-- PAGE 2 -->
+  <section id="page-2">
+    <span class="page-badge">Page 02 • Posters &amp; Editorial Lines</span>
+    <h2>Words That Stay After the Scent Fades.</h2>
+    <p class="lead">
+      Because EssenceCraft is a hypothetical brand in the making, every poster and line below reflects the mood, restraint, and character I want my future label to carry.
+    </p>
+
+    <div class="posters-grid">
+      <article class="poster-card poster-1">
+        <span class="poster-num">POSTER 01 // GOLD &amp; SILENCE</span>
+        <p class="poster-quote">“Luxury doesn’t shout across the room—it lingers quietly at the edge of memory.”</p>
+        <div class="poster-foot">EssenceCraft Concept • Warm Amber &amp; Gold</div>
+      </article>
+
+      <article class="poster-card poster-2">
+        <span class="poster-num">POSTER 02 // AFTER THE RAIN</span>
+        <p class="poster-quote">“Crushed green leaves, damp stone, and the calm clarity of late evening.”</p>
+        <div class="poster-foot">EssenceCraft Concept • Botanical Stillness</div>
+      </article>
+
+      <article class="poster-card poster-3">
+        <span class="poster-num">POSTER 03 // MIDNIGHT VELVET</span>
+        <p class="poster-quote">“Built for nights when ambition is awake and every detail feels deliberate.”</p>
+        <div class="poster-foot">EssenceCraft Concept • Deep Reserve</div>
+      </article>
     </div>
 
-    <div class="grid-3">
-      <article class="card">
-        <div class="card-media">
-          <img src="solar-gold.png" alt="Solar Gold" />
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">Solar Gold</h3>
-          <p class="card-notes">Bergamot • Saffron • Amber</p>
-          <div class="card-foot">
-            <span class="price">₹3,600</span>
-            <a href="products.html" class="link-subtle">Inspect →</a>
-          </div>
-        </div>
-      </article>
+    <div class="lines-box">
+      <div class="line-item">
+        <h3>Why This Brand Exists</h3>
+        <p>EssenceCraft is my upcoming personal brand vision—a space where minimal design meets evocative scent storytelling.</p>
+      </div>
+      <div class="line-item">
+        <h3>No Noise, Only Form</h3>
+        <p>Every curve, shade of gold, and pause on the page is intentional—just like a well-balanced formula.</p>
+      </div>
+      <div class="line-item">
+        <h3>Built to Evolve</h3>
+        <p>Today it lives as a concept preview; tomorrow it becomes the flagship identity of EssenceCraft.</p>
+      </div>
+    </div>
+  </section>
 
-      <article class="card">
-        <div class="card-media">
-          <img src="acid-moss.png" alt="Acid Moss" />
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">Acid Moss</h3>
-          <p class="card-notes">Sandalwood • Lime • Vetiver</p>
-          <div class="card-foot">
-            <span class="price">₹3,400</span>
-            <a href="products.html" class="link-subtle">Inspect →</a>
-          </div>
-        </div>
-      </article>
+  <!-- PAGE 3 -->
+  <section id="page-3">
+    <span class="page-badge">Page 03 • Single Signature Perfume</span>
+    <h2>One Bottle. One Signature Price.</h2>
+    <p class="lead">
+      Keeping the lineup focused on a single upcoming signature creation—clean, bold, and unmistakable.
+    </p>
 
-      <article class="card">
-        <div class="card-media">
-          <img src="rouge-oud.png" alt="Rouge Oud" />
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">Rouge Oud</h3>
-          <p class="card-notes">Jasmine • Dark Oud • Musk</p>
-          <div class="card-foot">
-            <span class="price">₹4,300</span>
-            <a href="products.html" class="link-subtle">Inspect →</a>
+    <div class="single-product-wrap">
+      <div class="product-card">
+        <div class="product-top">
+          <div>
+            <span class="page-badge" style="margin-bottom:6px;">Upcoming Signature Release • 100 ml</span>
+            <h3 style="font-size:1.65rem;">EssenceCraft No. 01 — Sovereign Gold</h3>
+          </div>
+          <div class="price-tag">
+            ₹4,499
+            <span>Concept Launch Price</span>
           </div>
         </div>
-      </article>
+
+        <p style="color:var(--text-muted);">
+          A rich, modern signature blend balancing crisp bergamot and warm spices over smooth sandalwood and golden amber—designed as the first bottle of the EssenceCraft story.
+        </p>
+
+        <div class="notes-list">
+          <span class="note-pill">Top: Bergamot &amp; Pink Pepper</span>
+          <span class="note-pill">Heart: Smoked Iris &amp; Cedar</span>
+          <span class="note-pill">Base: Sandalwood &amp; Golden Amber</span>
+        </div>
+
+        <button class="btn-gold" type="button" onclick="reserveConcept()">Preview Concept Reservation</button>
+        <p id="orderMsg" class="order-msg"></p>
+      </div>
     </div>
   </section>
 
   <footer>
-    EssenceCraft Studio — Wear The Essence
+    EssenceCraft — Hypothetical Upcoming Perfume Brand Concept • Crafted with intent.
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    const taglines = [
+      "“One mist—and the room remembers your presence.”",
+      "“EssenceCraft: Where quiet ambition takes a scent.”",
+      "“Not just worn—felt long after you walk away.”"
+    ];
+    let taglineIndex = 0;
+
+    function triggerSpray() {
+      const bottle = document.getElementById("bottleBtn");
+      const taglineBox = document.getElementById("sprayTagline");
+      const mistBox = document.getElementById("mistBox");
+
+      bottle.classList.remove("open", "spraying");
+      void bottle.offsetWidth;
+      bottle.classList.add("open", "spraying");
+
+      taglineBox.classList.remove("active");
+      setTimeout(() => {
+        taglineBox.innerHTML = `<small>EssenceCraft Tagline</small>${taglines[taglineIndex % taglines.length]}`;
+        taglineIndex++;
+        taglineBox.classList.add("active");
+      }, 220);
+
+      mistBox.innerHTML = "";
+      for (let i = 0; i < 18; i++) {
+        const puff = document.createElement("span");
+        puff.className = "mist-puff";
+        const dx = 70 + Math.random() * 120;
+        const dy = -85 + Math.random() * 120;
+        const sc = (1.6 + Math.random() * 2.4).toFixed(2);
+        puff.style.setProperty("--dx", `${dx}px`);
+        puff.style.setProperty("--dy", `${dy}px`);
+        puff.style.setProperty("--sc", sc);
+        puff.style.animationDelay = `${(Math.random() * 0.18).toFixed(2)}s`;
+        mistBox.appendChild(puff);
+        requestAnimationFrame(() => puff.classList.add("burst"));
+      }
+    }
+
+    function reserveConcept() {
+      const msg = document.getElementById("orderMsg");
+      msg.textContent = "EssenceCraft No. 01 (₹4,499) is currently a hypothetical concept preview for your upcoming brand.";
+    }
+  </script>
 </body>
 </html>
