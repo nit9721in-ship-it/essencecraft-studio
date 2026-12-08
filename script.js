@@ -1,140 +1,96 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // 1. Mobile navigation menu toggle
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
+// 1. Lift Cap & Spray Mist Animation
+const sprayBtn = document.getElementById("spray-btn");
+const heroStage = document.getElementById("hero-stage");
+const stageStatus = document.getElementById("stage-status");
 
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener("click", function () {
-            navMenu.classList.toggle("open");
-        });
+if (sprayBtn && heroStage) {
+  sprayBtn.addEventListener("click", () => {
+    heroStage.classList.add("lifted", "spraying");
+    if (stageStatus) {
+      stageStatus.textContent = "CAP LIFTED • MICRO-MIST RELEASED";
     }
+    setTimeout(() => {
+      heroStage.classList.remove("spraying");
+    }, 900);
+    setTimeout(() => {
+      heroStage.classList.remove("lifted");
+      if (stageStatus) {
+        stageStatus.textContent = "SOLAR AMBER — 100ML EXTRAIT";
+      }
+    }, 2000);
+  });
+}
 
-    // 2. Hero image slider using modular arithmetic and setInterval
-    const slides = [
-        {
-            src: "./images/velvet-oud.webp",
-            alt: "Velvet Oud 50ml perfume bottle [TO REPLACE]",
-            caption: "Velvet Oud — Woody & Warm (50ml)"
-        },
-        {
-            src: "./images/citrus-breeze.webp",
-            alt: "Citrus Breeze 50ml perfume bottle [TO REPLACE]",
-            caption: "Citrus Breeze — Fresh & Zesty (50ml)"
-        },
-        {
-            src: "./images/midnight-rose.webp",
-            alt: "Midnight Rose 50ml perfume bottle [TO REPLACE]",
-            caption: "Midnight Rose — Floral & Spicy (50ml)"
-        },
-        {
-            src: "./images/amber-vanilla.webp",
-            alt: "Amber Vanilla 50ml perfume bottle [TO REPLACE]",
-            caption: "Amber Vanilla — Sweet & Musk (50ml)"
-        }
-    ];
+// 2. Giant Scent Note Switcher (OUD / BERGAMOT / SANDALWOOD / JASMINE)
+const noteChips = document.querySelectorAll(".note-chip");
+const giantNote = document.getElementById("giant-note");
+const noteDesc = document.getElementById("note-desc");
+const noteCode = document.getElementById("note-code");
+const notePoly = document.querySelector("#note-svg polygon");
 
-    const heroSlideImage = document.getElementById("heroSlideImage");
-    const heroSlideCaption = document.getElementById("heroSlideCaption");
-    const prevSlideBtn = document.getElementById("prevSlideBtn");
-    const nextSlideBtn = document.getElementById("nextSlideBtn");
-    let currentSlideIndex = 0;
+noteChips.forEach((chip, idx) => {
+  chip.addEventListener("click", () => {
+    noteChips.forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
 
-    function showSlide(index) {
-        currentSlideIndex = (index + slides.length) % slides.length;
-        const activeSlide = slides[currentSlideIndex];
-        heroSlideImage.setAttribute("src", activeSlide.src);
-        heroSlideImage.setAttribute("alt", activeSlide.alt);
-        heroSlideCaption.textContent = activeSlide.caption;
-    }
+    const note = chip.getAttribute("data-note");
+    const desc = chip.getAttribute("data-desc");
+    const accent = chip.getAttribute("data-accent");
 
-    if (heroSlideImage && heroSlideCaption && prevSlideBtn && nextSlideBtn) {
-        prevSlideBtn.addEventListener("click", function () {
-            showSlide(currentSlideIndex - 1);
-        });
-
-        nextSlideBtn.addEventListener("click", function () {
-            showSlide(currentSlideIndex + 1);
-        });
-
-        setInterval(function () {
-            showSlide(currentSlideIndex + 1);
-        }, 4500);
-    }
-
-    // 3. Product category filter on products.html
-    const filterButtons = document.querySelectorAll(".btn-filter");
-    const perfumeCards = document.querySelectorAll(".perfume-card");
-
-    if (filterButtons.length > 0 && perfumeCards.length > 0) {
-        for (const button of filterButtons) {
-            button.addEventListener("click", function () {
-                const selectedCategory = button.getAttribute("data-category");
-
-                for (const btn of filterButtons) {
-                    btn.classList.remove("active-filter");
-                }
-                button.classList.add("active-filter");
-
-                for (const card of perfumeCards) {
-                    const cardCategory = card.getAttribute("data-category");
-                    if (selectedCategory === "all" || cardCategory === selectedCategory) {
-                        card.style.display = "flex";
-                    } else {
-                        card.style.display = "none";
-                    }
-                }
-            });
-        }
-    }
-
-    // 4. Scent inquiry form validation on about.html
-    const inquiryForm = document.getElementById("scentInquiryForm");
-    const clearFormBtn = document.getElementById("clearFormBtn");
-    const formMessage = document.getElementById("formMessage");
-
-    if (inquiryForm && formMessage) {
-        inquiryForm.addEventListener("submit", function (event) {
-            const nameInput = document.getElementById("customerName");
-            const emailInput = document.getElementById("customerEmail");
-            const bottleInput = document.getElementById("bottleCount");
-            const confirmBox = document.getElementById("confirmDetails");
-
-            const cleanName = nameInput.value.trim();
-            const cleanEmail = emailInput.value.trim();
-            const bottles = parseInt(bottleInput.value, 10);
-
-            if (cleanName.length < 2) {
-                event.returnValue = false;
-                formMessage.textContent = "Please enter at least 2 characters for your name.";
-                return;
-            }
-
-            if (cleanEmail.indexOf("@") === -1 || cleanEmail.indexOf(".") === -1) {
-                event.returnValue = false;
-                formMessage.textContent = "Please enter a valid email address.";
-                return;
-            }
-
-            if (isNaN(bottles) || bottles < 1 || bottles > 10) {
-                event.returnValue = false;
-                formMessage.textContent = "Please enter a bottle count between 1 and 10.";
-                return;
-            }
-
-            if (!confirmBox.checked) {
-                event.returnValue = false;
-                formMessage.textContent = "Please tick the confirmation box before sending.";
-                return;
-            }
-
-            formMessage.textContent = "Inquiry checked for " + cleanName + " (" + bottles + " bottle(s)). Opening your mail client...";
-        });
-    }
-
-    if (clearFormBtn && inquiryForm && formMessage) {
-        clearFormBtn.addEventListener("click", function () {
-            inquiryForm.reset();
-            formMessage.textContent = "Form cleared.";
-        });
-    }
+    if (giantNote) giantNote.textContent = note;
+    if (noteDesc) noteDesc.textContent = desc;
+    if (noteCode) noteCode.textContent = `0${idx + 1}`;
+    if (notePoly) notePoly.setAttribute("fill", accent);
+  });
 });
+
+// 3. Scroll Reveal Observer
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && revealEls.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
+}
+
+// 4. Products Filter
+const filterBtns = document.querySelectorAll(".filter-btn");
+const itemCards = document.querySelectorAll(".item-card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.getAttribute("data-filter");
+
+    itemCards.forEach((card) => {
+      const cat = card.getAttribute("data-cat");
+      card.style.display = filter === "all" || filter === cat ? "block" : "none";
+    });
+  });
+});
+
+// 5. Lab Booking Form
+const labForm = document.getElementById("lab-form");
+const labStatus = document.getElementById("lab-status");
+
+if (labForm && labStatus) {
+  labForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const clientName = document.getElementById("client-name").value.trim();
+    const dropChoice = document.getElementById("drop-choice").value;
+    labStatus.style.color = "#B8FF2C";
+    labStatus.textContent = `Locked in for ${clientName} — ${dropChoice}.`;
+    labForm.reset();
+  });
+}
