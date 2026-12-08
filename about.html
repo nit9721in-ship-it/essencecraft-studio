@@ -1,163 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EssenceCraft Studio | About</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lab | EssenceCraft Studio</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Sticky navigation bar shared across all pages -->
-    <header id="top" class="navbar">
-        <div class="container navbar-inner">
-            <a href="./index.html" class="brand-name">EssenceCraft Studio</a>
-            <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu">Menu</button>
-            <nav id="navMenu" class="nav-links">
-                <a href="./index.html" class="nav-link">Home</a>
-                <a href="./products.html" class="nav-link">Perfumes</a>
-                <a href="./about.html" class="nav-link active">About</a>
-            </nav>
+  <header class="navbar">
+    <a href="index.html" class="logo">EssenceCraft</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Scents</a></li>
+      <li><a href="about.html" class="active">Lab</a></li>
+    </ul>
+  </header>
+
+  <section class="section">
+    <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));align-items:start;">
+      <div>
+        <span class="badge-pill">Inside The Scent Lab</span>
+        <h1 class="section-title">Crafted to Cut Through Noise.</h1>
+        <p style="color:var(--muted);margin-bottom:1.2rem;">
+          EssenceCraft Studio pairs high-contrast visual drama with small-batch botanical maceration. Every flacon is hand-filled, sealed, and numbered.
+        </p>
+        <p style="margin-bottom:0.5rem;"><strong style="color:var(--gold);">Studio:</strong> Indiranagar, Bengaluru</p>
+        <p><strong style="color:var(--lime);">Hours:</strong> Tue – Sun, 12:00 PM – 9:00 PM</p>
+      </div>
+
+      <form id="lab-form" class="glass-form">
+        <h2 style="font-size:2rem;margin-bottom:1rem;">Book a Tasting or Drop</h2>
+        <div class="field">
+          <label for="client-name">Your Name</label>
+          <input id="client-name" type="text" required placeholder="Your name" />
         </div>
-    </header>
-
-    <main>
-        <!-- About story section -->
-        <section class="section-block">
-            <div class="container two-col-grid">
-                <div class="centralbox">
-                    <h1 class="page-title">About EssenceCraft Studio</h1>
-                    <p class="body-copy">EssenceCraft Studio explores modern perfume making with clean, balanced scent profiles.</p>
-                    <p class="body-copy">We focus on four signature blends so visitors can compare woody, fresh, floral, and sweet notes without confusion.</p>
-                    <p class="body-copy">Studio story and founder details: [TO REPLACE]</p>
-                </div>
-
-                <div class="centralbox">
-                    <img src="./images/studio-counter.webp" alt="Fragrance blending counter at EssenceCraft Studio [TO REPLACE]" class="card-image">
-                    <p class="slider-caption">Scent Blending Table — [TO REPLACE]</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Studio hours and location details -->
-        <section id="studio-map" class="section-block alt-surface">
-            <div class="container two-col-grid">
-                <div class="centralbox">
-                    <h2 class="section-heading">Opening Hours</h2>
-                    <ul class="feature-list">
-                        <li><strong>Monday to Friday:</strong> [TO REPLACE]</li>
-                        <li><strong>Saturday:</strong> [TO REPLACE]</li>
-                        <li><strong>Sunday:</strong> [TO REPLACE]</li>
-                    </ul>
-                </div>
-
-                <div class="centralbox">
-                    <h2 class="section-heading">Location &amp; Direct Contact</h2>
-                    <p class="body-copy">Studio Address: [TO REPLACE]</p>
-                    <p class="body-copy">Phone: [TO REPLACE]</p>
-                    <p class="body-copy">Email: [TO REPLACE]</p>
-                    <div class="hero-actions">
-                        <a href="[TO REPLACE]" class="btn btn-outline">Open Map Link</a>
-                        <a href="mailto:[TO REPLACE]?subject=EssenceCraft%20Studio%20Inquiry" class="btn btn-secondary">Call Us via Email</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Scent inquiry form validated by script.js -->
-        <section id="inquiry-form" class="section-block">
-            <div class="container">
-                <div class="centralbox form-box">
-                    <h2 class="section-heading">Scent Inquiry Form</h2>
-                    <p class="section-intro">Choose a perfume below and check your details before sending.</p>
-
-                    <form id="scentInquiryForm" action="mailto:[TO REPLACE]" method="post">
-                        <div class="form-group">
-                            <label for="customerName" class="form-label">Full Name</label>
-                            <input type="text" id="customerName" name="customerName" class="form-input" minlength="2" maxlength="80" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="customerEmail" class="form-label">Email Address</label>
-                            <input type="email" id="customerEmail" name="customerEmail" class="form-input" required>
-                        </div>
-
-                        <div class="form-group">
-                            <span class="form-label">Preferred Perfume</span>
-                            <div class="radio-group">
-                                <label class="radio-item">
-                                    <input type="radio" name="perfumeChoice" value="Velvet Oud" checked>
-                                    <span>Velvet Oud (Rs. 1,499)</span>
-                                </label>
-                                <label class="radio-item">
-                                    <input type="radio" name="perfumeChoice" value="Citrus Breeze">
-                                    <span>Citrus Breeze (Rs. 1,199)</span>
-                                </label>
-                                <label class="radio-item">
-                                    <input type="radio" name="perfumeChoice" value="Midnight Rose">
-                                    <span>Midnight Rose (Rs. 1,399)</span>
-                                </label>
-                                <label class="radio-item">
-                                    <input type="radio" name="perfumeChoice" value="Amber Vanilla">
-                                    <span>Amber Vanilla (Rs. 1,299)</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="bottleCount" class="form-label">Number of Bottles (1 to 10)</label>
-                            <input type="number" id="bottleCount" name="bottleCount" class="form-input" value="1" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="checkbox-item">
-                                <input type="checkbox" id="confirmDetails" name="confirmDetails">
-                                <span>I confirm my inquiry details are accurate.</span>
-                            </label>
-                        </div>
-
-                        <div class="hero-actions">
-                            <button type="submit" class="btn btn-primary">Send Inquiry</button>
-                            <button type="button" id="clearFormBtn" class="btn btn-outline">Clear Form</button>
-                        </div>
-
-                        <p id="formMessage" class="form-message"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <a href="#inquiry-form" class="sticky-cta">Book Now</a>
-
-    <footer class="footer">
-        <div class="container footer-grid">
-            <div>
-                <h3 class="footer-heading">EssenceCraft Studio</h3>
-                <p class="footer-text">Handcrafted fragrance showcase prototype. [TO REPLACE]</p>
-                <p class="footer-text">Phone: [TO REPLACE] | Email: [TO REPLACE]</p>
-            </div>
-            <div>
-                <h3 class="footer-heading">Pages</h3>
-                <ul class="footer-links">
-                    <li><a href="./index.html">Home</a></li>
-                    <li><a href="./products.html">Perfumes</a></li>
-                    <li><a href="./about.html">About</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="footer-heading">Connect</h3>
-                <ul class="footer-links">
-                    <li><a href="[TO REPLACE]">WhatsApp</a></li>
-                    <li><a href="[TO REPLACE]">Instagram</a></li>
-                    <li><a href="#studio-map">Map Link</a></li>
-                </ul>
-            </div>
+        <div class="field">
+          <label for="client-email">Email</label>
+          <input id="client-email" type="email" required placeholder="name@example.com" />
         </div>
-    </footer>
+        <div class="field">
+          <label for="drop-choice">Pick a Bottle</label>
+          <select id="drop-choice">
+            <option value="Solar Gold 01">Solar Gold 01 (₹3,600)</option>
+            <option value="Acid Moss 02">Acid Moss 02 (₹3,400)</option>
+            <option value="Rouge Oud 03">Rouge Oud 03 (₹4,300)</option>
+            <option value="Custom Scent Session">Custom Scent Session</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-prism" style="width:100%;">Send Request</button>
+        <p id="lab-status" style="margin-top:0.9rem;font-weight:700;"></p>
+      </form>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <footer>
+    <p>EssenceCraft Studio • Glass &amp; Liquid</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
