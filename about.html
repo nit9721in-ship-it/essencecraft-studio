@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Lab | EssenceCraft Studio</title>
+  <title>Studio — EssenceCraft</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,50 +11,53 @@
     <a href="index.html" class="logo">EssenceCraft</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="products.html">Scents</a></li>
-      <li><a href="about.html" class="active">Lab</a></li>
+      <li><a href="products.html">Collection</a></li>
+      <li><a href="about.html" class="active">Studio</a></li>
     </ul>
   </header>
 
   <section class="section">
-    <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));align-items:start;">
+    <div class="lab-layout">
       <div>
-        <span class="badge-pill">Inside The Scent Lab</span>
-        <h1 class="section-title">Crafted to Cut Through Noise.</h1>
-        <p style="color:var(--muted);margin-bottom:1.2rem;">
-          EssenceCraft Studio pairs high-contrast visual drama with small-batch botanical maceration. Every flacon is hand-filled, sealed, and numbered.
+        <span class="eyebrow">EssenceCraft Studio</span>
+        <h1 class="section-title">Formulated with restraint.</h1>
+        <p class="section-sub" style="margin-bottom: 1.5rem;">
+          Focused on clean composition, balanced accords, and dark minimal presentation.
         </p>
-        <p style="margin-bottom:0.5rem;"><strong style="color:var(--gold);">Studio:</strong> Indiranagar, Bengaluru</p>
-        <p><strong style="color:var(--lime);">Hours:</strong> Tue – Sun, 12:00 PM – 9:00 PM</p>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem;">
+          <strong style="color: var(--gold);">Location:</strong> Bengaluru
+        </p>
+        <p style="color: var(--muted); font-size: 0.9rem;">
+          <strong style="color: var(--gold);">Hours:</strong> Tue – Sun, 12:00 PM – 9:00 PM
+        </p>
       </div>
 
-      <form id="lab-form" class="glass-form">
-        <h2 style="font-size:2rem;margin-bottom:1rem;">Book a Tasting or Drop</h2>
+      <form id="reserve-form" class="form-box">
+        <h2 style="font-size: 2rem; margin-bottom: 1.2rem;">Request a Flacon</h2>
         <div class="field">
-          <label for="client-name">Your Name</label>
-          <input id="client-name" type="text" required placeholder="Your name" />
+          <label for="name">Name</label>
+          <input id="name" type="text" required placeholder="Your name" />
         </div>
         <div class="field">
-          <label for="client-email">Email</label>
-          <input id="client-email" type="email" required placeholder="name@example.com" />
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="name@example.com" />
         </div>
         <div class="field">
-          <label for="drop-choice">Pick a Bottle</label>
-          <select id="drop-choice">
-            <option value="Solar Gold 01">Solar Gold 01 (₹3,600)</option>
-            <option value="Acid Moss 02">Acid Moss 02 (₹3,400)</option>
-            <option value="Rouge Oud 03">Rouge Oud 03 (₹4,300)</option>
-            <option value="Custom Scent Session">Custom Scent Session</option>
+          <label for="flacon">Flacon</label>
+          <select id="flacon">
+            <option value="Solar Gold">Solar Gold — ₹3,600</option>
+            <option value="Acid Moss">Acid Moss — ₹3,400</option>
+            <option value="Rouge Oud">Rouge Oud — ₹4,300</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-prism" style="width:100%;">Send Request</button>
-        <p id="lab-status" style="margin-top:0.9rem;font-weight:700;"></p>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Request</button>
+        <p id="form-msg" style="margin-top: 0.9rem; font-size: 0.85rem; color: var(--gold);"></p>
       </form>
     </div>
   </section>
 
   <footer>
-    <p>EssenceCraft Studio • Glass &amp; Liquid</p>
+    EssenceCraft Studio — Wear The Essence
   </footer>
 
   <script src="script.js"></script>
