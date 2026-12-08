@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scents Catalog | EssenceCraft Studio</title>
+  <title>Collection — EssenceCraft</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,100 +11,72 @@
     <a href="index.html" class="logo">EssenceCraft</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="products.html" class="active">Scents</a></li>
-      <li><a href="about.html">Lab</a></li>
+      <li><a href="products.html" class="active">Collection</a></li>
+      <li><a href="about.html">Studio</a></li>
     </ul>
   </header>
 
   <section class="section">
-    <span class="badge-pill">Full Lineup</span>
-    <h1 class="section-title">Glass &amp; Liquid Archive</h1>
-    <p class="section-sub">Filter by vibe to explore every bottle in the current batch.</p>
+    <div class="section-header">
+      <span class="eyebrow">The Lineup</span>
+      <h1 class="section-title">EssenceCraft Flacons</h1>
+      <p class="section-sub">Filter by note profile to compare each bottle.</p>
+    </div>
 
-    <div class="filter-row">
-      <button class="filter-btn active" data-filter="all">All (6)</button>
-      <button class="filter-btn" data-filter="gold">Gold &amp; Amber</button>
-      <button class="filter-btn" data-filter="green">Fresh &amp; Green</button>
-      <button class="filter-btn" data-filter="crimson">Dark &amp; Spicy</button>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All (3)</button>
+      <button class="filter-btn" data-filter="amber">Amber &amp; Saffron</button>
+      <button class="filter-btn" data-filter="woody">Sandalwood &amp; Lime</button>
+      <button class="filter-btn" data-filter="oud">Jasmine &amp; Dark Oud</button>
     </div>
 
     <div class="grid-3">
-      <article class="scent-card item-card" data-cat="gold">
-        <div class="card-art" style="background:linear-gradient(135deg,#2A1B08,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FFB830"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#FFB830"/></svg>
+      <article class="card filter-item" data-cat="amber">
+        <div class="card-media">
+          <img src="solar-gold.png" alt="Solar Gold" />
         </div>
-        <h3>Solar Gold 01</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Bergamot • Amber • Saffron</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹3,600</span>
-          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
-        </div>
-      </article>
-
-      <article class="scent-card item-card" data-cat="green">
-        <div class="card-art" style="background:linear-gradient(135deg,#132408,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#B8FF2C"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#84CC16"/></svg>
-        </div>
-        <h3>Acid Moss 02</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Sandalwood • Lime • Vetiver</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹3,400</span>
-          <a href="about.html" class="btn btn-neon" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        <div class="card-body">
+          <h2 class="card-title">Solar Gold</h2>
+          <p class="card-notes">Bergamot • Saffron • Amber</p>
+          <div class="card-foot">
+            <span class="price">₹3,600</span>
+            <a href="about.html" class="link-subtle">Reserve →</a>
+          </div>
         </div>
       </article>
 
-      <article class="scent-card item-card" data-cat="crimson">
-        <div class="card-art" style="background:linear-gradient(135deg,#2B0914,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF3B6B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#E11D48"/></svg>
+      <article class="card filter-item" data-cat="woody">
+        <div class="card-media">
+          <img src="acid-moss.png" alt="Acid Moss" />
         </div>
-        <h3>Rouge Oud 03</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Jasmine • Oud • Smoke</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹4,300</span>
-          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
-        </div>
-      </article>
-
-      <article class="scent-card item-card" data-cat="gold">
-        <div class="card-art" style="background:linear-gradient(135deg,#2A1B08,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF6B2B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#F59E0B"/></svg>
-        </div>
-        <h3>Helios Elixir 04</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Neroli • Honeyed Resin • Cedar</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹3,950</span>
-          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        <div class="card-body">
+          <h2 class="card-title">Acid Moss</h2>
+          <p class="card-notes">Sandalwood • Lime • Vetiver</p>
+          <div class="card-foot">
+            <span class="price">₹3,400</span>
+            <a href="about.html" class="link-subtle">Reserve →</a>
+          </div>
         </div>
       </article>
 
-      <article class="scent-card item-card" data-cat="green">
-        <div class="card-art" style="background:linear-gradient(135deg,#132408,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#B8FF2C"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#22C55E"/></svg>
+      <article class="card filter-item" data-cat="oud">
+        <div class="card-media">
+          <img src="rouge-oud.png" alt="Rouge Oud" />
         </div>
-        <h3>Neon Fern 05</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Crushed Mint • Galbanum • Moss</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹3,150</span>
-          <a href="about.html" class="btn btn-neon" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
-        </div>
-      </article>
-
-      <article class="scent-card item-card" data-cat="crimson">
-        <div class="card-art" style="background:linear-gradient(135deg,#2B0914,#09090C);">
-          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF3B6B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#9333EA"/></svg>
-        </div>
-        <h3>Velvet Pulse 06</h3>
-        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Black Pepper • Plum • Patchouli</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="price-tag">₹4,100</span>
-          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        <div class="card-body">
+          <h2 class="card-title">Rouge Oud</h2>
+          <p class="card-notes">Jasmine • Dark Oud • Musk</p>
+          <div class="card-foot">
+            <span class="price">₹4,300</span>
+            <a href="about.html" class="link-subtle">Reserve →</a>
+          </div>
         </div>
       </article>
     </div>
   </section>
 
   <footer>
-    <p>EssenceCraft Studio • Glass &amp; Liquid</p>
+    EssenceCraft Studio — Wear The Essence
   </footer>
 
   <script src="script.js"></script>
