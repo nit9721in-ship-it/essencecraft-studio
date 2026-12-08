@@ -1,96 +1,73 @@
-// 1. Lift Cap & Spray Mist Animation
-const sprayBtn = document.getElementById("spray-btn");
-const heroStage = document.getElementById("hero-stage");
-const stageStatus = document.getElementById("stage-status");
+const pulseBtn = document.getElementById("pulse-btn");
+const heroFrame = document.getElementById("hero-frame");
 
-if (sprayBtn && heroStage) {
-  sprayBtn.addEventListener("click", () => {
-    heroStage.classList.add("lifted", "spraying");
-    if (stageStatus) {
-      stageStatus.textContent = "CAP LIFTED • MICRO-MIST RELEASED";
-    }
-    setTimeout(() => {
-      heroStage.classList.remove("spraying");
-    }, 900);
-    setTimeout(() => {
-      heroStage.classList.remove("lifted");
-      if (stageStatus) {
-        stageStatus.textContent = "SOLAR AMBER — 100ML EXTRAIT";
-      }
-    }, 2000);
+if (pulseBtn && heroFrame) {
+  pulseBtn.addEventListener("click", () => {
+    heroFrame.classList.add("pulse");
+    setTimeout(() => heroFrame.classList.remove("pulse"), 700);
   });
 }
 
-// 2. Giant Scent Note Switcher (OUD / BERGAMOT / SANDALWOOD / JASMINE)
-const noteChips = document.querySelectorAll(".note-chip");
-const giantNote = document.getElementById("giant-note");
-const noteDesc = document.getElementById("note-desc");
-const noteCode = document.getElementById("note-code");
-const notePoly = document.querySelector("#note-svg polygon");
+const moodBtns = document.querySelectorAll(".mood-btn");
+const spotTitle = document.getElementById("spot-title");
+const spotNotes = document.getElementById("spot-notes");
+const spotDesc = document.getElementById("spot-desc");
+const spotImg = document.getElementById("spot-img");
+const heroImg = document.getElementById("hero-img");
+const heroLabel = document.getElementById("hero-label");
 
-noteChips.forEach((chip, idx) => {
-  chip.addEventListener("click", () => {
-    noteChips.forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
+moodBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    moodBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
 
-    const note = chip.getAttribute("data-note");
-    const desc = chip.getAttribute("data-desc");
-    const accent = chip.getAttribute("data-accent");
+    const title = btn.getAttribute("data-title");
+    const notes = btn.getAttribute("data-notes");
+    const desc = btn.getAttribute("data-desc");
+    const img = btn.getAttribute("data-img");
 
-    if (giantNote) giantNote.textContent = note;
-    if (noteDesc) noteDesc.textContent = desc;
-    if (noteCode) noteCode.textContent = `0${idx + 1}`;
-    if (notePoly) notePoly.setAttribute("fill", accent);
+    if (spotTitle) spotTitle.textContent = title;
+    if (spotNotes) spotNotes.textContent = notes;
+    if (spotDesc) spotDesc.textContent = desc;
+    if (spotImg && img) {
+      spotImg.src = img;
+      spotImg.alt = title;
+    }
+    if (heroImg && img) {
+      heroImg.src = img;
+      heroImg.alt = `${title} — ${notes}`;
+    }
+    if (heroLabel) {
+      heroLabel.textContent = `${title} • ${notes}`;
+    }
   });
 });
 
-// 3. Scroll Reveal Observer
-const revealEls = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && revealEls.length > 0) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  revealEls.forEach((el) => observer.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add("visible"));
-}
-
-// 4. Products Filter
 const filterBtns = document.querySelectorAll(".filter-btn");
-const itemCards = document.querySelectorAll(".item-card");
+const filterItems = document.querySelectorAll(".filter-item");
 
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterBtns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    const filter = btn.getAttribute("data-filter");
 
-    itemCards.forEach((card) => {
-      const cat = card.getAttribute("data-cat");
-      card.style.display = filter === "all" || filter === cat ? "block" : "none";
+    const filter = btn.getAttribute("data-filter");
+    filterItems.forEach((item) => {
+      const cat = item.getAttribute("data-cat");
+      item.style.display = filter === "all" || filter === cat ? "flex" : "none";
     });
   });
 });
 
-// 5. Lab Booking Form
-const labForm = document.getElementById("lab-form");
-const labStatus = document.getElementById("lab-status");
+const reserveForm = document.getElementById("reserve-form");
+const formMsg = document.getElementById("form-msg");
 
-if (labForm && labStatus) {
-  labForm.addEventListener("submit", (e) => {
+if (reserveForm && formMsg) {
+  reserveForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const clientName = document.getElementById("client-name").value.trim();
-    const dropChoice = document.getElementById("drop-choice").value;
-    labStatus.style.color = "#B8FF2C";
-    labStatus.textContent = `Locked in for ${clientName} — ${dropChoice}.`;
-    labForm.reset();
+    const name = document.getElementById("name").value.trim();
+    const flacon = document.getElementById("flacon").value;
+    formMsg.textContent = `Request noted for ${name} — ${flacon}.`;
+    reserveForm.reset();
   });
 }
