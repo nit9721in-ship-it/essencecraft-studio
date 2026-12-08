@@ -1,169 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EssenceCraft Studio | Perfumes</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scents Catalog | EssenceCraft Studio</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Sticky navigation bar shared across all pages -->
-    <header id="top" class="navbar">
-        <div class="container navbar-inner">
-            <a href="./index.html" class="brand-name">EssenceCraft Studio</a>
-            <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu">Menu</button>
-            <nav id="navMenu" class="nav-links">
-                <a href="./index.html" class="nav-link">Home</a>
-                <a href="./products.html" class="nav-link active">Perfumes</a>
-                <a href="./about.html" class="nav-link">About</a>
-            </nav>
+  <header class="navbar">
+    <a href="index.html" class="logo">EssenceCraft</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Scents</a></li>
+      <li><a href="about.html">Lab</a></li>
+    </ul>
+  </header>
+
+  <section class="section">
+    <span class="badge-pill">Full Lineup</span>
+    <h1 class="section-title">Glass &amp; Liquid Archive</h1>
+    <p class="section-sub">Filter by vibe to explore every bottle in the current batch.</p>
+
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All (6)</button>
+      <button class="filter-btn" data-filter="gold">Gold &amp; Amber</button>
+      <button class="filter-btn" data-filter="green">Fresh &amp; Green</button>
+      <button class="filter-btn" data-filter="crimson">Dark &amp; Spicy</button>
+    </div>
+
+    <div class="grid-3">
+      <article class="scent-card item-card" data-cat="gold">
+        <div class="card-art" style="background:linear-gradient(135deg,#2A1B08,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FFB830"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#FFB830"/></svg>
         </div>
-    </header>
-
-    <main>
-        <section class="section-block">
-            <div class="container">
-                <h1 class="page-title">Our Signature Perfumes</h1>
-                <p class="section-intro">Filter by scent family to compare notes, sizes, and prices.</p>
-
-                <!-- Filter buttons controlled by script.js -->
-                <div class="filter-bar">
-                    <button type="button" class="btn btn-filter active-filter" data-category="all">All</button>
-                    <button type="button" class="btn btn-filter" data-category="woody">Woody</button>
-                    <button type="button" class="btn btn-filter" data-category="fresh">Fresh</button>
-                    <button type="button" class="btn btn-filter" data-category="floral">Floral</button>
-                    <button type="button" class="btn btn-filter" data-category="sweet">Sweet</button>
-                </div>
-
-                <div class="product-grid">
-                    <article class="card perfume-card" data-category="woody">
-                        <img src="./images/velvet-oud.webp" alt="Velvet Oud 50ml bottle [TO REPLACE]" class="card-image">
-                        <h2 class="card-title">Velvet Oud</h2>
-                        <p class="card-meta">Woody &amp; Warm | 50ml</p>
-                        <p class="card-desc">Top: Cardamom | Heart: Agarwood | Base: Sandalwood</p>
-                        <p class="card-price">Rs. 1,499</p>
-                        <a href="./about.html#inquiry-form" class="btn btn-primary">Order Today</a>
-                    </article>
-
-                    <article class="card perfume-card" data-category="fresh">
-                        <img src="./images/citrus-breeze.webp" alt="Citrus Breeze 50ml bottle [TO REPLACE]" class="card-image">
-                        <h2 class="card-title">Citrus Breeze</h2>
-                        <p class="card-meta">Fresh &amp; Zesty | 50ml</p>
-                        <p class="card-desc">Top: Bergamot | Heart: Neroli | Base: White Cedar</p>
-                        <p class="card-price">Rs. 1,199</p>
-                        <a href="./about.html#inquiry-form" class="btn btn-primary">Order Today</a>
-                    </article>
-
-                    <article class="card perfume-card" data-category="floral">
-                        <img src="./images/midnight-rose.webp" alt="Midnight Rose 50ml bottle [TO REPLACE]" class="card-image">
-                        <h2 class="card-title">Midnight Rose</h2>
-                        <p class="card-meta">Floral &amp; Spicy | 50ml</p>
-                        <p class="card-desc">Top: Pink Pepper | Heart: Damask Rose | Base: Patchouli</p>
-                        <p class="card-price">Rs. 1,399</p>
-                        <a href="./about.html#inquiry-form" class="btn btn-primary">Order Today</a>
-                    </article>
-
-                    <article class="card perfume-card" data-category="sweet">
-                        <img src="./images/amber-vanilla.webp" alt="Amber Vanilla 50ml bottle [TO REPLACE]" class="card-image">
-                        <h2 class="card-title">Amber Vanilla</h2>
-                        <p class="card-meta">Sweet &amp; Musk | 50ml</p>
-                        <p class="card-desc">Top: Sweet Orange | Heart: Vanilla Bean | Base: Golden Amber</p>
-                        <p class="card-price">Rs. 1,299</p>
-                        <a href="./about.html#inquiry-form" class="btn btn-primary">Order Today</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Structured comparison table for tabular fragrance specs -->
-        <section class="section-block alt-surface">
-            <div class="container">
-                <h2 class="section-heading">Quick Fragrance Comparison</h2>
-                <p class="section-intro">Side-by-side details for all four signature bottles.</p>
-
-                <div class="table-wrap">
-                    <table class="scent-table">
-                        <thead>
-                            <tr>
-                                <th>Perfume</th>
-                                <th>Family</th>
-                                <th>Key Notes</th>
-                                <th>Size</th>
-                                <th>Price</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Velvet Oud</td>
-                                <td>Woody &amp; Warm</td>
-                                <td>Agarwood, Sandalwood</td>
-                                <td>50ml</td>
-                                <td>Rs. 1,499</td>
-                            </tr>
-                            <tr>
-                                <td>Citrus Breeze</td>
-                                <td>Fresh &amp; Zesty</td>
-                                <td>Bergamot, Neroli</td>
-                                <td>50ml</td>
-                                <td>Rs. 1,199</td>
-                            </tr>
-                            <tr>
-                                <td>Midnight Rose</td>
-                                <td>Floral &amp; Spicy</td>
-                                <td>Damask Rose, Pink Pepper</td>
-                                <td>50ml</td>
-                                <td>Rs. 1,399</td>
-                            </tr>
-                            <tr>
-                                <td>Amber Vanilla</td>
-                                <td>Sweet &amp; Musk</td>
-                                <td>Vanilla Bean, Golden Amber</td>
-                                <td>50ml</td>
-                                <td>Rs. 1,299</td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="5">All bottles are 50ml Eau de Parfum. [TO REPLACE]</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <a href="./about.html#inquiry-form" class="sticky-cta">Book Now</a>
-
-    <footer class="footer">
-        <div class="container footer-grid">
-            <div>
-                <h3 class="footer-heading">EssenceCraft Studio</h3>
-                <p class="footer-text">Handcrafted fragrance showcase prototype. [TO REPLACE]</p>
-                <p class="footer-text">Phone: [TO REPLACE] | Email: [TO REPLACE]</p>
-            </div>
-            <div>
-                <h3 class="footer-heading">Pages</h3>
-                <ul class="footer-links">
-                    <li><a href="./index.html">Home</a></li>
-                    <li><a href="./products.html">Perfumes</a></li>
-                    <li><a href="./about.html">About</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="footer-heading">Connect</h3>
-                <ul class="footer-links">
-                    <li><a href="[TO REPLACE]">WhatsApp</a></li>
-                    <li><a href="[TO REPLACE]">Instagram</a></li>
-                    <li><a href="./about.html#studio-map">Map Link</a></li>
-                </ul>
-            </div>
+        <h3>Solar Gold 01</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Bergamot • Amber • Saffron</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹3,600</span>
+          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
         </div>
-    </footer>
+      </article>
 
-    <script src="script.js"></script>
+      <article class="scent-card item-card" data-cat="green">
+        <div class="card-art" style="background:linear-gradient(135deg,#132408,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#B8FF2C"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#84CC16"/></svg>
+        </div>
+        <h3>Acid Moss 02</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Sandalwood • Lime • Vetiver</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹3,400</span>
+          <a href="about.html" class="btn btn-neon" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        </div>
+      </article>
+
+      <article class="scent-card item-card" data-cat="crimson">
+        <div class="card-art" style="background:linear-gradient(135deg,#2B0914,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF3B6B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#E11D48"/></svg>
+        </div>
+        <h3>Rouge Oud 03</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Jasmine • Oud • Smoke</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹4,300</span>
+          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        </div>
+      </article>
+
+      <article class="scent-card item-card" data-cat="gold">
+        <div class="card-art" style="background:linear-gradient(135deg,#2A1B08,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF6B2B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#F59E0B"/></svg>
+        </div>
+        <h3>Helios Elixir 04</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Neroli • Honeyed Resin • Cedar</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹3,950</span>
+          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        </div>
+      </article>
+
+      <article class="scent-card item-card" data-cat="green">
+        <div class="card-art" style="background:linear-gradient(135deg,#132408,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#B8FF2C"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#22C55E"/></svg>
+        </div>
+        <h3>Neon Fern 05</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Crushed Mint • Galbanum • Moss</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹3,150</span>
+          <a href="about.html" class="btn btn-neon" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        </div>
+      </article>
+
+      <article class="scent-card item-card" data-cat="crimson">
+        <div class="card-art" style="background:linear-gradient(135deg,#2B0914,#09090C);">
+          <svg viewBox="0 0 120 180"><rect x="44" y="12" width="32" height="22" rx="4" fill="#FF3B6B"/><rect x="26" y="38" width="68" height="124" rx="14" fill="#9333EA"/></svg>
+        </div>
+        <h3>Velvet Pulse 06</h3>
+        <p style="color:var(--muted);margin:0.35rem 0 1rem;">Black Pepper • Plum • Patchouli</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price-tag">₹4,100</span>
+          <a href="about.html" class="btn btn-prism" style="padding:0.45rem 1rem;font-size:0.75rem;">Reserve</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>EssenceCraft Studio • Glass &amp; Liquid</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
