@@ -1,19 +1,15 @@
-EssenceCraft Studio — Project Folder Structure
-===========================================
+EssenceCraft Studio - Project Folder Structure
+==============================================
 
 essencecraft-studio/
-├── index.html          (Home page with hero slider, featured perfumes, testimonials, and CTAs)
-├── products.html       (Signature perfumes catalog with category filter and comparison table)
-├── about.html          (Brand story, studio hours, location links, and scent inquiry form)
-├── style.css           (External stylesheet with palette, typography, Flexbox, Grid, and media queries)
-├── script.js           (Menu toggle, image slider, category filter, and form validation)
-└── images/             (Folder for WebP images — add real files or replace [TO REPLACE] items)
-    ├── velvet-oud.webp
-    ├── citrus-breeze.webp
-    ├── midnight-rose.webp
-    └── amber-vanilla.webp
+├── index.html      (Dark luxury hero with interactive cap-lift & spray mist, marquee, note switcher, and color drops)
+├── products.html   (Glass & Liquid catalog with color/vibe category filters)
+├── about.html      (Scent lab story, studio details, and interactive tasting/drop request form)
+├── style.css       (Obsidian, gold, coral, and chartreuse theme with scroll-reveal & hover animations)
+├── script.js       (Cap-lift/spray animation, giant note switcher, scroll observer, filter, and form handler)
+└── README.txt      (Project overview and file structure)
 
 Notes:
 - All links use relative paths (./).
-- Replace every [TO REPLACE] placeholder with real text, links, or images before final grading.
-- To connect the inquiry form to a Google Form later, replace the form's action attribute with your Google Form view/response URL or keep mailto:[TO REPLACE] as a fallback.
+- Visuals use inline SVG flacons and CSS/JS animations so everything loads reliably on GitHub Pages.
+- Live URL: https://nit9721in-ship-it.github.io/essencecraft-studio/
