@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EssenceCraft Studio | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky navigation bar shared across all pages -->
+    <header id="top" class="navbar">
+        <div class="container navbar-inner">
+            <a href="./index.html" class="brand-name">EssenceCraft Studio</a>
+            <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu">Menu</button>
+            <nav id="navMenu" class="nav-links">
+                <a href="./index.html" class="nav-link active">Home</a>
+                <a href="./products.html" class="nav-link">Perfumes</a>
+                <a href="./about.html" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero section with Z-pattern layout and image slider -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 class="page-title">Craft Your Signature Scent</h1>
+                    <p class="hero-subtitle">Small-batch perfumes blended for daily wear and lasting warmth.</p>
+                    <div class="hero-actions">
+                        <a href="./products.html" class="btn btn-primary">Order Today</a>
+                        <a href="./about.html" class="btn btn-secondary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="slider-box">
+                    <img id="heroSlideImage" src="./images/velvet-oud.webp" alt="Velvet Oud 50ml perfume bottle [TO REPLACE]" class="slider-image">
+                    <p id="heroSlideCaption" class="slider-caption">Velvet Oud — Woody &amp; Warm (50ml)</p>
+                    <div class="slider-controls">
+                        <button type="button" id="prevSlideBtn" class="btn btn-small">Prev</button>
+                        <button type="button" id="nextSlideBtn" class="btn btn-small">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured signature perfumes -->
+        <section class="section-block">
+            <div class="container">
+                <h2 class="section-heading">Signature Collection</h2>
+                <p class="section-intro">Explore four balanced blends crafted for distinct moods.</p>
+
+                <div class="product-grid">
+                    <article class="card">
+                        <img src="./images/velvet-oud.webp" alt="Velvet Oud fragrance bottle [TO REPLACE]" class="card-image">
+                        <h3 class="card-title">Velvet Oud</h3>
+                        <p class="card-meta">Woody &amp; Warm | 50ml</p>
+                        <p class="card-desc">Rich agarwood and smooth sandalwood for evening depth.</p>
+                        <p class="card-price">Rs. 1,499</p>
+                        <a href="./about.html#inquiry-form" class="btn btn-outline">Call Us to Order</a>
+                    </article>
+
+                    <article class="card">
+                        <img src="./images/citrus-breeze.webp" alt="Citrus Breeze fragrance bottle [TO REPLACE]" class="card-image">
+                        <h3 class="card-title">Citrus Breeze</h3>
+                        <p class="card-meta">Fresh &amp; Zesty | 50ml</p>
+                        <p class="card-desc">Bright bergamot and crisp neroli for daytime energy.</p>
+                        <p class="card-price">Rs. 1,199</p>
+                        <a href="./about.html#inquiry-form" class="btn btn-outline">Call Us to Order</a>
+                    </article>
+
+                    <article class="card">
+                        <img src="./images/midnight-rose.webp" alt="Midnight Rose fragrance bottle [TO REPLACE]" class="card-image">
+                        <h3 class="card-title">Midnight Rose</h3>
+                        <p class="card-meta">Floral &amp; Spicy | 50ml</p>
+                        <p class="card-desc">Velvety damask rose balanced with a touch of pink pepper.</p>
+                        <p class="card-price">Rs. 1,399</p>
+                        <a href="./about.html#inquiry-form" class="btn btn-outline">Call Us to Order</a>
+                    </article>
+
+                    <article class="card">
+                        <img src="./images/amber-vanilla.webp" alt="Amber Vanilla fragrance bottle [TO REPLACE]" class="card-image">
+                        <h3 class="card-title">Amber Vanilla</h3>
+                        <p class="card-meta">Sweet &amp; Musk | 50ml</p>
+                        <p class="card-desc">Warm vanilla bean layered over golden amber and soft musk.</p>
+                        <p class="card-price">Rs. 1,299</p>
+                        <a href="./about.html#inquiry-form" class="btn btn-outline">Call Us to Order</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand highlights and customer testimonials -->
+        <section class="section-block alt-surface">
+            <div class="container two-col-grid">
+                <div class="centralbox">
+                    <h2 class="section-heading">Why EssenceCraft Studio</h2>
+                    <ul class="feature-list">
+                        <li><strong>Small-Batch Blending:</strong> Mixed in small runs for consistent quality.</li>
+                        <li><strong>Balanced Wear:</strong> Thoughtful top, heart, and base notes that evolve smoothly.</li>
+                        <li><strong>Easy Scent Selection:</strong> Clear scent families to help you choose fast.</li>
+                    </ul>
+                </div>
+
+                <div class="centralbox">
+                    <h2 class="section-heading">Customer Notes</h2>
+                    <article class="quote-box">
+                        <p>"Velvet Oud feels rich and calm without being overpowering." — [TO REPLACE]</p>
+                    </article>
+                    <article class="quote-box">
+                        <p>"Citrus Breeze is my go-to scent for busy mornings." — [TO REPLACE]</p>
+                    </article>
+                    <article class="quote-box">
+                        <p>"Clean packaging and warm notes that last through the day." — [TO REPLACE]</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom call to action banner -->
+        <section class="cta-banner">
+            <div class="container cta-inner">
+                <div>
+                    <h2 class="cta-title">Ready to pick your next scent?</h2>
+                    <p class="cta-text">Compare all four perfumes or send a custom inquiry today.</p>
+                </div>
+                <a href="./products.html" class="btn btn-primary">Order Today</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Repeated quick action link for mobile and desktop convenience -->
+    <a href="./about.html#inquiry-form" class="sticky-cta">Book Now</a>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-heading">EssenceCraft Studio</h3>
+                <p class="footer-text">Handcrafted fragrance showcase prototype. [TO REPLACE]</p>
+                <p class="footer-text">Phone: [TO REPLACE] | Email: [TO REPLACE]</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Pages</h3>
+                <ul class="footer-links">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./products.html">Perfumes</a></li>
+                    <li><a href="./about.html">About</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="[TO REPLACE]">WhatsApp</a></li>
+                    <li><a href="[TO REPLACE]">Instagram</a></li>
+                    <li><a href="./about.html#studio-map">Map Link</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
